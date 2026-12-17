@@ -209,6 +209,12 @@ When the app isn't running it shows a camera-off symbol. The fallback contains
 no text, so it stays understandable in mirrored self-views and in the normal
 video other participants receive.
 
+While the app is running but the camera has no picture yet, the app sends its
+own card instead: a spinner and the same boot steps the preview shows, or "No
+camera" and "Camera failed". Each new step fades in. The card is mirrored by
+default so it reads correctly in mirrored self-views. Turn off **Advanced → Mirror boot card** to
+make it readable to other participants instead. This does not affect live video.
+
 Virtual-camera output is always 1920×1080 BGRA, matching the extension's
 advertised format. Other input sizes are scaled to fit with black bars rather
 than stretched; native 1080p BGRA frames pass through without an extra copy.

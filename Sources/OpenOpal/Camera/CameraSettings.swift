@@ -27,6 +27,8 @@ final class CameraSettings {
     /// so this never touches the frames themselves.
     var mirrorPreview = true { didSet { save() } }
 
+    var mirrorBootCard = true { didSet { save() } }
+
     /// Set when a cold setting changed and the pipeline needs a reboot to catch up.
     private(set) var coldDirty = false
     @ObservationIgnored private var coldRevision: UInt64 = 0
@@ -299,6 +301,7 @@ final class CameraSettings {
         if let value = saved.fps, (1...outputMode.maxFps).contains(value) { fps = value }
         if let value = saved.rotate180 { rotate180 = value }
         if let value = saved.mirrorPreview { mirrorPreview = value }
+        if let value = saved.mirrorBootCard { mirrorBootCard = value }
         if let value = saved.autoExposure { autoExposure = value }
         if let value = saved.exposureUs, (1...maxExposureUs).contains(value) { exposureUs = value }
         if let value = saved.iso, (100...1600).contains(value) { iso = value }
@@ -345,6 +348,7 @@ final class CameraSettings {
             fps: fps,
             rotate180: rotate180,
             mirrorPreview: mirrorPreview,
+            mirrorBootCard: mirrorBootCard,
             autoExposure: autoExposure,
             exposureUs: exposureUs,
             iso: iso,
@@ -392,6 +396,7 @@ final class CameraSettings {
         var fps: Int?
         var rotate180: Bool?
         var mirrorPreview: Bool?
+        var mirrorBootCard: Bool?
         var autoExposure: Bool?
         var exposureUs: Int?
         var iso: Int?
