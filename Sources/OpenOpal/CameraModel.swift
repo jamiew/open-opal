@@ -132,7 +132,7 @@ final class CameraModel {
                         since = began
                         var content = content
                         content.elapsed = now - began
-                        if let frame = card.render(content, mirrored: self.settings.mirrorBootCard) {
+                        if let frame = card.render(content, mirrored: self.settings.startupScreenMirrored) {
                             self.feeder.send(frame)
                         }
                         try? await Task.sleep(for: .milliseconds(66))
@@ -151,6 +151,7 @@ final class CameraModel {
     /// What the virtual camera shows in place of a picture, or nil once the
     /// camera has delivered one.
     private var bootCardContent: BootCard.Content? {
+        guard settings.showStartupScreen else { return nil }
         switch device.state {
         case .streaming:
             return latestFrame == nil

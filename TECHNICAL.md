@@ -211,9 +211,11 @@ video other participants receive.
 
 While the app is running but the camera has no picture yet, the app sends its
 own card instead: a spinner and the same boot steps the preview shows, or "No
-camera" and "Camera failed". Each new step fades in. The card is mirrored by
-default so it reads correctly in mirrored self-views. Turn off **Advanced → Mirror boot card** to
-make it readable to other participants instead. This does not affect live video.
+camera" and "Camera failed". Each new step fades in. Turn off **Advanced → Show
+startup screen** to keep the camera-off symbol instead. **Mirror startup
+screen** follows **Mirror preview** until you change it: mirrored reads
+correctly in your own self-view, unmirrored reads correctly for other
+participants. Neither setting affects live video.
 
 Virtual-camera output is always 1920×1080 BGRA, matching the extension's
 advertised format. Other input sizes are scaled to fit with black bars rather

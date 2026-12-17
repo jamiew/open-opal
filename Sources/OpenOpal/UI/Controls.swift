@@ -428,8 +428,15 @@ private struct AdvancedControls: View {
         @Bindable var settings = camera.settings
 
         Fold("Advanced", key: "advanced") {
-            Toggle("Mirror boot card", isOn: $settings.mirrorBootCard)
-            Note("On: readable in mirrored self-view. Off: readable for other people on the call.", tone: .hint)
+            Toggle("Show startup screen", isOn: $settings.showStartupScreen)
+            Note("While the camera starts, video apps see its startup steps. Off: a camera-off symbol.", tone: .hint)
+
+            Toggle("Mirror startup screen", isOn: Binding(
+                get: { settings.startupScreenMirrored },
+                set: { settings.mirrorStartupScreen = $0 }))
+                .disabled(!settings.showStartupScreen)
+            Note("Follows Mirror preview until you change it. On: readable in your mirrored self-view. Off: readable for others on the call.",
+                 tone: .hint)
         }
     }
 }
