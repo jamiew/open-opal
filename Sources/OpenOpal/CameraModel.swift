@@ -161,7 +161,7 @@ final class CameraModel {
                                     lines: device.bootLog)
         case .notFound:
             return BootCard.Content(heading: "No camera", isProblem: true,
-                                    lines: ["Connect your Opal C1 over USB. It will be picked up by itself."])
+                                    lines: ["Plug in Opal C1"])
         case .failed(let message):
             return BootCard.Content(heading: "Camera failed", isProblem: true,
                                     lines: device.bootLog + [message])
